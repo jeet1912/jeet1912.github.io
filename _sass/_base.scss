@@ -2,6 +2,11 @@
 $accent-color: $theme-color !default;
 $header-navy: $theme-color !default;
 $content-bg: $smoky-white !default;
+
+html {
+  scrollbar-gutter: stable both-edges;
+}
+
 body {
   font-family: "Roboto", sans-serif;
   color: $text-color;
