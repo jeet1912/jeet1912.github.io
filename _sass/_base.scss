@@ -8,6 +8,7 @@ html {
 }
 
 body {
+  isolation: isolate;
   font-family: "Roboto", sans-serif;
   color: $text-color;
   background: $smoky-white;
@@ -66,6 +67,33 @@ $page-width: 1100px;
 $page-gutter: 50px;
 $page-gutter-mobile: 18px;
 
+.botanical-background,
+.botanical-divider {
+  display: block;
+  width: 100%;
+  color: $accent-color;
+  --botanical-secondary: #{$header-navy};
+  pointer-events: none;
+}
+
+.botanical-background {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  height: 100%;
+  opacity: 0.34;
+  transform: translateX(-50%);
+}
+
+.botanical-divider {
+  position: relative;
+  left: 50%;
+  height: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient($smoky-white, $smoky-white) center / $page-width 100% no-repeat;
+}
+
 .wrapper {
   background: $smoky-white;
   max-width: $page-width;
@@ -77,7 +105,7 @@ $page-gutter-mobile: 18px;
 .site-header {
   background: $smoky-white;
   max-width: $page-width;
-  margin: 0 auto 18px;
+  margin: 0 auto;
   padding: 18px 0;
   border-bottom: 1px solid $divider;
   @include box-shadow(0 -2px 5px rgba(0, 0, 0, 0.08));
