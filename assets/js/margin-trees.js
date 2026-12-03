@@ -47,11 +47,11 @@
   };
 
   // Continue a side stem into a horizontal band, toward the center or the outer edge.
-  const bandRoot = (x, y, endX, depth, direction, pitch = 24) => {
+  const bandRoot = (x, y, endX, depth, direction) => {
     const trunk = new Path2D();
     const shoots = [];
     const length = Math.abs(endX - x);
-    const count = Math.max(2, Math.ceil(length / pitch));
+    const count = Math.max(2, Math.ceil(length / 24));
     const step = (endX - x) / count;
     const middleY = y + direction * depth / 2;
     let lastX = x;
@@ -83,9 +83,8 @@
   // Rotate the same branching pattern used in the horizontal bands around the frame.
   const sideRoot = (x, joint, edgeY, room, direction, color) => {
     const length = Math.abs(edgeY - joint);
-    const depth = room - 1;
-    const pitch = Math.max(24, Math.min(46, depth * 0.35));
-    const { trunk, shoots } = bandRoot(0, 0, length, depth, direction, pitch);
+    const depth = Math.min(28, room - 1);
+    const { trunk, shoots } = bandRoot(0, 0, length, depth, direction);
     return {
       x, trunk, shoots, color, length, down: edgeY > joint,
       endX: x + direction * depth / 2, weight: Math.min(1.45, room / 5),
@@ -104,8 +103,32 @@
     return { x, y, distance: direction * spacing * (count - 1), color, bands };
   };
 
+  const connector = (positions, y, bend, color) => {
+    const path = new Path2D();
+    const start = positions[0];
+    const end = positions[positions.length - 1];
+    path.moveTo(start, y);
+    for (let index = 1; index < positions.length; index++) {
+      path.quadraticCurveTo((positions[index - 1] + positions[index]) / 2, y + bend, positions[index], y);
+    }
+    return { path, start, end, color };
+  };
+
+  const drawConnector = ({ path, start, end, color }, growth, height) => {
+    if (growth <= 0 || start === end) return;
+    const visible = Math.abs(end - start) * growth;
+    context.save();
+    context.beginPath();
+    context.rect(end > start ? start : start - visible, 0, visible, height);
+    context.clip();
+    context.lineWidth = 1.2;
+    context.strokeStyle = color;
+    context.stroke(path);
+    context.restore();
+  };
+
   const draw = () => {
-    const { width, height, left, span, top, joint, roots, rows } = layout;
+    const { width, height, left, span, top, joint, roots, rows, feeders, joins } = layout;
     context.clearRect(0, 0, width, height);
     context.lineCap = "round";
     context.lineJoin = "round";
@@ -136,9 +159,12 @@
       context.restore();
     }
 
-    const sideProgress = Math.min(1, progress / 0.72);
-    for (const { x, trunk, shoots, color, length, down, weight } of roots) {
-      if (length <= 0) continue;
+    const feederProgress = Math.min(1, progress / 0.2);
+    for (const feeder of feeders) drawConnector(feeder, feederProgress, height);
+
+    for (const { x, trunk, shoots, color, length, down, weight, delay } of roots) {
+      if (length <= 0 || progress <= delay) continue;
+      const sideProgress = Math.min(1, (progress - delay) / (0.72 - delay));
       context.save();
       context.transform(0, down ? 1 : -1, 1, 0, x, joint);
       context.strokeStyle = color;
@@ -155,13 +181,15 @@
     }
 
     const bandProgress = Math.max(0, (progress - 0.72) / 0.28);
+    const joinProgress = Math.min(1, bandProgress * 3);
+    for (const join of joins) drawConnector(join, joinProgress, height);
+
     for (const row of rows) {
-      const reach = Math.min(1, bandProgress * 3);
       context.strokeStyle = row.color;
       context.lineWidth = 1.2;
       context.beginPath();
       context.moveTo(row.x, row.y);
-      context.lineTo(row.x, row.y + row.distance * reach);
+      context.lineTo(row.x, row.y + row.distance * joinProgress);
       context.stroke();
 
       for (const { trunk, shoots, x, length, rightward } of row.bands) {
@@ -203,18 +231,37 @@
     const center = (left + right) / 2;
     const roots = [];
     const rows = [];
+    const feeders = [];
+    const joins = [];
 
     for (const [x, room, direction, color] of [[left, left, -1, colors[0]], [right, width - right, 1, colors[1]]]) {
       if (room <= 1) continue;
-      const upper = sideRoot(x, joint, upperEdge, room, direction, color);
-      const lower = sideRoot(x, joint, lowerEdge, room, direction, color);
-      roots.push(upper, lower);
       const outerEdge = direction < 0 ? 1 : width - 1;
-      rows.push(branchRows(upper.endX, upperEdge, center, outerEdge, upperEdge, -1, color));
-      rows.push(branchRows(lower.endX, lowerEdge, center, outerEdge, height - lowerEdge, 1, color));
+      const count = Math.ceil(room / 29);
+      const laneWidth = room / count;
+      const positions = [];
+      const upperEnds = [];
+      const lowerEnds = [];
+      for (let index = 0; index < count; index++) {
+        const start = x + direction * laneWidth * index;
+        const delay = Math.abs(start - x) / (room - 1) * 0.2;
+        const upper = sideRoot(start, joint, upperEdge, laneWidth, direction, color);
+        const lower = sideRoot(start, joint, lowerEdge, laneWidth, direction, color);
+        roots.push({ ...upper, delay }, { ...lower, delay });
+        positions.push(start);
+        upperEnds.push(upper.endX);
+        lowerEnds.push(lower.endX);
+      }
+      rows.push(branchRows(upperEnds[0], upperEdge, center, outerEdge, upperEdge, -1, color));
+      rows.push(branchRows(lowerEnds[0], lowerEdge, center, outerEdge, height - lowerEdge, 1, color));
+      if (count > 1) {
+        feeders.push(connector([...positions, outerEdge], joint, -4, color));
+        joins.push(connector(upperEnds, upperEdge, -4, color));
+        joins.push(connector(lowerEnds, lowerEdge, 4, color));
+      }
     }
 
-    layout = { width, height, left, span: right - left, top, joint, roots, rows };
+    layout = { width, height, left, span: right - left, top, joint, roots, rows, feeders, joins };
     draw();
   };
 
