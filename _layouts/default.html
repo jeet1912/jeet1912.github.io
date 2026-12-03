@@ -8,23 +8,25 @@
 {% include head.html %}
 
 <body>
-  <canvas class="botanical-background" aria-hidden="true"></canvas>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="home-link" href="{{ site.baseurl }}/">Home</a>
-      <a class="work-link" href="{{ site.baseurl }}/work.html">Work</a>
-      <a class="more-link" href="{{ site.baseurl }}/projects.html">Projects</a>
-      <a class="service-link" href="{{ site.baseurl }}/service.html">Community</a>
-    </div>
-  </header>
-  <canvas class="botanical-divider" aria-hidden="true"></canvas>
-  <div class="wrapper">
-    <div class="main-wrapper">
+  <div class="botanical-frame">
+    <canvas class="botanical-background" aria-hidden="true"></canvas>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="home-link" href="{{ site.baseurl }}/">Home</a>
+        <a class="work-link" href="{{ site.baseurl }}/work.html">Work</a>
+        <a class="more-link" href="{{ site.baseurl }}/projects.html">Projects</a>
+        <a class="service-link" href="{{ site.baseurl }}/service.html">Community</a>
+      </div>
+    </header>
+    <div class="botanical-divider" aria-hidden="true"></div>
+    <div class="wrapper">
+      <div class="main-wrapper">
         {{ content }}
+      </div>
     </div>
   </div>
 
-  {% include footer.html %}
+  {% if site.data.data.footer %}{% include footer.html %}{% endif %}
 
 {% include scripts.html %}
 </body>

@@ -1,200 +1,270 @@
 (() => {
-  const background = document.querySelector(".botanical-background");
-  const divider = document.querySelector(".botanical-divider");
-  const header = document.querySelector(".site-header");
-  const backgroundContext = background?.getContext("2d");
-  const dividerContext = divider?.getContext("2d");
+  const frame = document.querySelector(".botanical-frame");
+  if (!frame) return;
 
-  if (!backgroundContext || !dividerContext) return;
+  const canvas = frame.querySelector(".botanical-background");
+  const divider = frame.querySelector(".botanical-divider");
+  const header = frame.querySelector(".site-header");
+  const context = canvas.getContext("2d");
+  if (!context) return;
 
-  const palette = getComputedStyle(background);
-  const trees = [palette.color, palette.getPropertyValue("--botanical-secondary").trim()].map((color) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 400;
-    canvas.height = 1080;
-    return { canvas, context: canvas.getContext("2d"), color };
-  });
+  const styles = getComputedStyle(canvas);
+  const colors = [styles.color, styles.getPropertyValue("--botanical-secondary").trim()];
+  const braid = new Path2D("M0 9 Q14 2 28 9 T56 9 T84 9 T112 9");
+  const braidShoots = [
+    { start: [14, 5.5], bend: [9, 5], tip: [6, 2] },
+    { start: [42, 12.5], bend: [50, 13], tip: [55, 17] },
+    { start: [70, 5.5], bend: [76, 4], tip: [80, 1] },
+    { start: [98, 12.5], bend: [104, 13], tip: [108, 16] },
+  ];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = 3200;
+  let progress = reducedMotion.matches ? 1 : 0;
+  let layout;
 
-  // Each stroke starts at its parent branch or at the base of the trunk.
-  const strokes = [
-    [0, 4.2, "M93 348 C110 314 105 278 113 245 S147 171 136 124 S108 66 114 26"],
-    [190, 2.6, "M110 268 C79 248 66 224 56 191 S35 149 12 134"],
-    [270, 2.5, "M125 215 C156 208 177 183 183 151 S190 108 199 94"],
-    [380, 2.2, "M139 150 C118 137 89 130 76 105 S67 66 47 54"],
-    [450, 1.8, "M130 101 C145 83 156 62 153 31"],
-    [500, 1.7, "M70 221 C46 220 25 206 9 186"],
-    [560, 1.4, "M55 188 C69 169 73 154 68 135"],
-    [620, 1.5, "M37 155 C30 137 30 114 23 100"],
-    [650, 1.5, "M169 183 C180 180 190 175 200 163"],
-    [710, 1.4, "M182 154 C163 145 163 126 165 116"],
-    [750, 1.5, "M85 119 C66 121 52 115 42 104"],
-    [810, 1.3, "M74 98 C82 83 82 65 76 52"],
-    [850, 1.3, "M146 68 C157 61 169 53 173 40"],
-    [0, 3.0, "M93 348 C80 368 49 364 38 397 S30 443 7 467"],
-    [80, 3.0, "M93 348 C106 364 129 368 145 391 S177 420 198 421"],
-    [120, 2.5, "M93 348 C89 386 111 397 99 434 S80 480 89 520"],
-    [210, 1.9, "M144 390 C145 424 148 446 176 470"],
-    [260, 1.8, "M53 377 C38 382 18 379 3 392"],
-    [320, 1.7, "M99 433 C115 449 123 473 123 500"],
-    [390, 1.5, "M35 411 C50 434 45 456 38 481"],
-    [460, 1.3, "M155 437 C173 441 188 454 197 468"],
-    [520, 1.3, "M83 479 C65 491 52 496 48 520"],
-    [580, 1.2, "M32 439 C24 447 13 450 2 453"],
-    [610, 1.15, "M104 450 C101 466 106 477 113 489"],
-    [650, 1.15, "M171 409 C181 406 191 409 199 414"],
-  ].map(([delay, width, commands]) => ({ delay, width, path: new Path2D(commands) }));
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-  const drawTrees = (elapsed) => {
-    for (const { canvas, context, color } of trees) {
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.save();
-      context.scale(2, 2);
-      context.strokeStyle = color;
-      context.lineCap = "round";
-      context.lineJoin = "round";
+  const drawCurve = (start, bend, tip, progress) => {
+    const control = mix(start, bend, progress);
+    const end = mix(control, mix(bend, tip, progress), progress);
+    context.moveTo(...start);
+    context.quadraticCurveTo(...control, ...end);
+  };
 
-      for (const { delay, width, path } of strokes) {
-        const progress = Math.min(1, (elapsed - delay) / 950);
-        if (progress <= 0) continue;
-
-        context.lineWidth = width;
-        // Use a dash longer than the longest stroke so it never repeats.
-        context.setLineDash(progress < 1 ? [440, 440] : []);
-        context.lineDashOffset = 440 * (1 - progress);
-        context.stroke(path);
+  const drawShoots = (shoots, progress, position) => {
+    context.beginPath();
+    for (const { start, bend, tip, offshoot } of shoots) {
+      const anchor = position(start);
+      if (progress < 1 && progress <= anchor) continue;
+      const growth = progress >= 1 ? 1 : Math.min(1, (progress - anchor) / Math.min(0.14, (1 - anchor) / 2));
+      drawCurve(start, bend, tip, growth);
+      if (offshoot && growth > 0.5) {
+        const split = mix(mix(start, bend, 0.5), mix(bend, tip, 0.5), 0.5);
+        drawCurve(split, [(split[0] + offshoot[0]) / 2, bend[1]], offshoot, growth * 2 - 1);
       }
-      context.restore();
     }
+    context.stroke();
   };
 
-  const root = new Path2D("M0 9 Q14 2 28 9 T56 9 T84 9 T112 9 M15 6 Q9 5 6 2 M43 12 Q50 13 55 17 M71 6 Q76 4 80 1 M97 12 Q104 13 108 16");
-  const duration = 1800;
+  // Trace a continuous stem from one end of the braid, with roots at its bends.
+  const sideRoot = (x, y, edgeY, room, direction, color) => {
+    const trunk = new Path2D();
+    const weave = new Path2D();
+    const shoots = [];
+    trunk.moveTo(x, y);
 
-  const fitCanvas = (canvas, context) => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const { width, height } = canvas.getBoundingClientRect();
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return { width, height };
-  };
+    const height = Math.abs(edgeY - y);
+    const count = Math.max(1, Math.ceil(height / 52));
+    const reach = Math.max(0, room - 1);
+    let lastX = x;
+    let lastY = y;
 
-  let viewport;
-  let gap;
-  let elapsed = 0;
+    for (let index = 1; index <= count; index++) {
+      const depth = (index / count) * height;
+      const nextY = y + Math.sign(edgeY - y) * depth;
+      const nextX = x + direction * reach * (index % 2 ? 0.57 : 0.31);
+      const bendY = lastY + (nextY - lastY) * 0.5;
+      const bendX = lastX + direction * reach * 0.35;
+      trunk.bezierCurveTo(bendX, lastY, nextX, bendY, nextX, nextY);
+      weave.moveTo(lastX, lastY);
+      weave.bezierCurveTo(x + direction * reach * 0.08, bendY, x + direction * reach * 0.92, bendY, nextX, nextY);
 
-  const connectRoots = (x, y, dx, dy) => {
-    const middleY = y + dy / 2;
-    const length = Math.hypot(dx, dy) * 1.3;
-    const progress = Math.min(1, (elapsed - 350) / 1150);
-    if (progress <= 0) return;
-
-    backgroundContext.setLineDash(progress < 1 ? [length, length] : []);
-    backgroundContext.lineDashOffset = length * (1 - progress);
-    backgroundContext.beginPath();
-    backgroundContext.moveTo(x, y);
-    backgroundContext.bezierCurveTo(x, middleY, x + dx, middleY, x + dx, y + dy);
-    backgroundContext.stroke();
-  };
-
-  const tileBranches = (inverted) => {
-    const targetPitch = viewport.width < 600 ? 64 : 105;
-    const columns = Math.max(1, Math.ceil(viewport.width / targetPitch));
-    const pitchX = viewport.width / columns;
-    const width = pitchX * 1.25;
-    const height = width * 2.5;
-    const pitchY = height * 0.65;
-    const rows = Math.ceil(viewport.height / pitchY);
-    const offset = inverted ? 0.5 : 0;
-    // Both orientations share the trunk joint at (93, 348) in the source drawing.
-    const jointX = width * 93 / 200;
-    const jointY = height * 348 / 540;
-    const bridgeX = pitchX / 2 + width - 2 * jointX;
-    const bridgeY = pitchY / 2 + height - 2 * jointY;
-
-    backgroundContext.save();
-    backgroundContext.globalAlpha = inverted ? 0.7 : 1;
-    backgroundContext.lineCap = "round";
-    backgroundContext.lineWidth = 0.95;
-    for (let row = -1; row <= rows; row++) {
-      const y = (row + offset) * pitchY - height / 2;
-      for (let column = -1; column <= columns; column++) {
-        const x = (column + offset) * pitchX - width / 2;
-        const tree = trees[(row + column + Number(inverted) + 2) % trees.length];
-        if (inverted) {
-          backgroundContext.save();
-          backgroundContext.translate(x + width, y + height);
-          backgroundContext.scale(-1, -1);
-          backgroundContext.drawImage(tree.canvas, 0, 0, width, height);
-          backgroundContext.restore();
-        } else {
-          backgroundContext.strokeStyle = tree.color;
-          const rootX = x + jointX;
-          const rootY = y + jointY;
-          connectRoots(rootX, rootY, bridgeX, bridgeY);
-          connectRoots(rootX, rootY, bridgeX - pitchX, bridgeY);
-          connectRoots(rootX, rootY, bridgeX, bridgeY - pitchY);
-          backgroundContext.drawImage(tree.canvas, x, y, width, height);
+      if (height > 24) {
+        const branchY = lastY + (nextY - lastY) * 0.65;
+        const step = nextY - lastY;
+        for (const [tip, depth] of [[0.96, 0.2], [0.06, 0.46], [0.77, 0.77]]) {
+          const tipX = x + direction * reach * tip;
+          shoots.push({ start: [nextX, nextY], bend: [tipX, branchY], tip: [tipX, lastY + step * depth] });
         }
+
+        // Attach the opposing fork at the exact midpoint of the trunk's curve.
+        const middleX = (lastX + 3 * bendX + 4 * nextX) / 8;
+        const middleY = (4 * lastY + 3 * bendY + nextY) / 8;
+        const outer = index % 2 === 0;
+        shoots.push({
+          start: [middleX, middleY],
+          bend: [x + direction * reach * (outer ? 0.88 : 0.16), lastY + step * 0.55],
+          tip: [x + direction * reach * (outer ? 0.97 : 0.05), lastY + step * 0.87],
+          offshoot: [x + direction * reach * (outer ? 0.74 : 0.27), lastY + step * 0.96],
+        });
       }
+
+      lastX = nextX;
+      lastY = nextY;
     }
-    backgroundContext.restore();
+
+    return { trunk, weave, shoots, color, height, down: edgeY > y, endX: lastX, weight: Math.min(2, room / 5) };
   };
 
-  const threadRoot = (fromRight) => {
-    const length = gap.width * Math.min(1, elapsed / duration);
-    const tiles = Math.max(1, Math.ceil(gap.width / 112));
-    dividerContext.save();
-    dividerContext.beginPath();
-    dividerContext.rect(fromRight ? gap.width - length : 0, 0, length, gap.height);
-    dividerContext.clip();
-    dividerContext.translate(fromRight ? gap.width : 0, 0);
-    dividerContext.scale((fromRight ? -1 : 1) * gap.width / (tiles * 112), 1);
-    dividerContext.globalAlpha = 0.53;
-    dividerContext.strokeStyle = trees[fromRight ? 1 : 0].color;
-    dividerContext.lineWidth = 1.25;
-    dividerContext.lineCap = "round";
-    for (let index = 0; index < tiles; index++) {
-      dividerContext.stroke(root);
-      dividerContext.translate(112, 0);
+  // Continue a side stem into a horizontal band, toward the center or the outer edge.
+  const bandRoot = (x, y, endX, depth, direction, color) => {
+    const trunk = new Path2D();
+    const shoots = [];
+    const length = Math.abs(endX - x);
+    const count = Math.max(2, Math.ceil(length / 24));
+    const step = (endX - x) / count;
+    const middleY = y + direction * depth / 2;
+    let lastX = x;
+    let lastY = y;
+    trunk.moveTo(x, y);
+
+    for (let index = 1; index <= count; index++) {
+      const nextX = x + step * index;
+      const nextY = index === count ? middleY : middleY + (index % 2 ? -1 : 1) * depth * 0.16;
+      trunk.bezierCurveTo(lastX + step * 0.35, lastY, nextX - step * 0.35, nextY, nextX, nextY);
+      const invertedTipY = y + direction * depth * (index % 2 ? 0.92 : 0.08);
+      shoots.push({
+        start: [(lastX + nextX) / 2, (lastY + nextY) / 2],
+        bend: [lastX + step * 0.38, invertedTipY],
+        tip: [lastX + step * 0.12, invertedTipY],
+        offshoot: [lastX + step * 0.28, (invertedTipY + middleY) / 2],
+      });
+      if (index < count) {
+        const tipY = y + direction * depth * (index % 2 ? 0.08 : 0.92);
+        shoots.push({ start: [nextX, nextY], bend: [nextX + step * 0.25, tipY], tip: [nextX + step * 0.55, tipY] });
+      }
+      lastX = nextX;
+      lastY = nextY;
     }
-    dividerContext.restore();
+
+    return { trunk, shoots, x, length, rightward: step > 0 };
+  };
+
+  const branchRows = (x, y, center, outer, depth, direction, color) => {
+    const count = Math.max(1, Math.ceil(depth / 22));
+    const spacing = depth / count;
+    const bands = [];
+    for (let index = 0; index < count; index++) {
+      const startY = y + direction * spacing * index;
+      bands.push(bandRoot(x, startY, center, spacing, direction, color));
+      bands.push(bandRoot(x, startY, outer, spacing, direction, color));
+    }
+    return { x, y, distance: direction * spacing * (count - 1), color, bands };
   };
 
   const draw = () => {
-    drawTrees(elapsed);
-    backgroundContext.clearRect(0, 0, viewport.width, viewport.height);
-    tileBranches(false);
-    tileBranches(true);
-    dividerContext.clearRect(0, 0, gap.width, gap.height);
-    if (gap.width > 0) {
-      threadRoot(false);
-      threadRoot(true);
+    const { width, height, left, span, top, joint, roots, rows } = layout;
+    context.clearRect(0, 0, width, height);
+    context.lineCap = "round";
+    context.lineJoin = "round";
+
+    const tiles = Math.max(1, Math.ceil(span / 112));
+    const braidLength = tiles * 112;
+    for (const direction of [1, -1]) {
+      context.save();
+      context.translate(direction > 0 ? left : left + span, top);
+      context.scale(direction * span / braidLength, 1);
+      context.strokeStyle = colors[direction > 0 ? 0 : 1];
+      for (let index = 0; index < tiles; index++) {
+        const offset = index * 112;
+        const reveal = Math.min(112, braidLength * progress - offset);
+        if (reveal > 0) {
+          context.save();
+          context.beginPath();
+          context.rect(0, 0, reveal, 18);
+          context.clip();
+          context.lineWidth = 1.25;
+          context.stroke(braid);
+          context.restore();
+          context.lineWidth = 0.85;
+          drawShoots(braidShoots, progress, ([x]) => (offset + x) / braidLength);
+        }
+        context.translate(112, 0);
+      }
+      context.restore();
+    }
+
+    for (const { trunk, weave, shoots, color, height: length, down, weight } of roots) {
+      const growth = Math.min(1, progress / 0.72);
+      const visible = length * growth;
+      context.strokeStyle = color;
+      context.save();
+      context.beginPath();
+      context.rect(0, down ? joint : joint - visible, width, visible);
+      context.clip();
+      context.lineWidth = weight;
+      context.stroke(trunk);
+      context.lineWidth = weight * 0.55;
+      context.stroke(weave);
+      context.restore();
+      context.lineWidth = weight * 0.55;
+      drawShoots(shoots, growth, ([, y]) => Math.abs(y - joint) / length);
+    }
+
+    const bandProgress = Math.max(0, (progress - 0.72) / 0.28);
+    for (const row of rows) {
+      const reach = Math.min(1, bandProgress * 3);
+      context.strokeStyle = row.color;
+      context.lineWidth = 1.2;
+      context.beginPath();
+      context.moveTo(row.x, row.y);
+      context.lineTo(row.x, row.y + row.distance * reach);
+      context.stroke();
+
+      for (const { trunk, shoots, x, length, rightward } of row.bands) {
+        const growth = Math.max(0, (bandProgress - 1 / 3) * 1.5);
+        const visible = length * growth;
+        context.save();
+        context.beginPath();
+        context.rect(rightward ? x : x - visible, 0, visible, height);
+        context.clip();
+        context.lineWidth = 1.45;
+        context.stroke(trunk);
+        context.restore();
+        context.lineWidth = 0.85;
+        drawShoots(shoots, growth, ([anchorX]) => Math.abs(anchorX - x) / length);
+      }
     }
   };
 
   const resize = () => {
-    // Include the space reserved by classic scrollbars in the decorative layer.
-    background.style.width = `${window.innerWidth}px`;
-    divider.style.width = background.style.width;
-    if (header) divider.style.backgroundSize = `${header.getBoundingClientRect().width}px 100%`;
-    viewport = fitCanvas(background, backgroundContext);
-    gap = fitCanvas(divider, dividerContext);
+    canvas.style.width = `${document.body.getBoundingClientRect().width}px`;
+    const { left: canvasLeft, top: canvasTop, width, height } = canvas.getBoundingClientRect();
+    const panels = header.getBoundingClientRect();
+    const content = frame.querySelector(".wrapper").getBoundingClientRect();
+    const gap = divider.getBoundingClientRect();
+    if (!width || !height || !panels.width) return;
+
+    // Bound the backing store on long pages while keeping the roots in document space.
+    const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(6000000 / (width * height)));
+    canvas.width = Math.max(1, Math.round(width * ratio));
+    canvas.height = Math.max(1, Math.round(height * ratio));
+    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+
+    const left = panels.left - canvasLeft;
+    const right = panels.right - canvasLeft;
+    const top = gap.top - canvasTop;
+    const joint = top + gap.height / 2;
+    const upperEdge = panels.top - canvasTop;
+    const lowerEdge = content.bottom - canvasTop;
+    const center = (left + right) / 2;
+    const roots = [];
+    const rows = [];
+
+    for (const [x, room, direction, color] of [[left, left, -1, colors[0]], [right, width - right, 1, colors[1]]]) {
+      if (room <= 1) continue;
+      const upper = sideRoot(x, joint, upperEdge, room, direction, color);
+      const lower = sideRoot(x, joint, lowerEdge, room, direction, color);
+      roots.push(upper, lower);
+      const outerEdge = direction < 0 ? 1 : width - 1;
+      rows.push(branchRows(upper.endX, upperEdge, center, outerEdge, upperEdge, -1, color));
+      rows.push(branchRows(lower.endX, lowerEdge, center, outerEdge, height - lowerEdge, 1, color));
+    }
+
+    layout = { width, height, left, span: right - left, top, joint, roots, rows };
     draw();
   };
 
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const playbackRate = 0.55;
-  elapsed = reducedMotion.matches ? duration : 0;
   resize();
   window.addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(frame);
   if (reducedMotion.matches) return;
 
   const started = performance.now();
   const animate = (now) => {
-    elapsed = reducedMotion.matches ? duration : Math.min((now - started) * playbackRate, duration);
-    draw();
-    if (elapsed < duration) requestAnimationFrame(animate);
+    progress = reducedMotion.matches ? 1 : Math.min((now - started) / duration, 1);
+    if (layout) draw();
+    if (progress < 1) requestAnimationFrame(animate);
   };
   requestAnimationFrame(animate);
 })();
