@@ -4,21 +4,33 @@
     padding: 0;
   }
 
+  .site-header {
+    margin-top: 6px;
+  }
+
+  .site-header .header-inner {
+    padding: 0 $page-gutter-mobile;
+  }
+
   .main-wrapper {
-    padding: 24px 18px;
+    padding: 18px $page-gutter-mobile 24px;
+  }
+
+  .main-wrapper .skills-section .skill-group {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-section .hero-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
   }
 
   .hero-section .hero-media {
-    align-items: center;
+    align-items: flex-start;
   }
 
   .hero-section .hero-avatar {
-    max-width: 200px;
+    max-width: min(160px, 100%);
   }
 
   .research-figure {
@@ -28,7 +40,8 @@
     }
   }
 
-  .main-wrapper .time {
+  .main-wrapper .time,
+  .main-wrapper .educations-section .time {
     position: static;
     display: block;
     margin-top: 2px;
@@ -40,6 +53,49 @@
     margin-bottom: 2px;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .main-wrapper .campus-section .upper-row,
+  .main-wrapper .volunteer-section .upper-row,
+  .main-wrapper .work-section .upper-row {
+    gap: 2px;
+  }
+
+  .main-wrapper .educations-section {
+    .upper-row {
+      gap: 0;
+    }
+
+    .edu-left,
+    .edu-right {
+      min-width: 0;
+    }
+
+    .edu-right {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .main-wrapper {
+    .project-row,
+    .publication-row,
+    .paper-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .project-row .project-links,
+    .publication-row .project-links,
+    .paper-row .project-links {
+      margin-left: 0;
+      padding-bottom: 8px;
+    }
+
+    .project-links a {
+      padding: 4px 10px;
+    }
   }
 }
 /* Small devices (tablets, 768px and up) */

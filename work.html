@@ -4,3 +4,15 @@ title: Work
 ---
 
 {% include work.html %}
+
+<section class="section skills-section">
+  <h2 class="section-title">Technical Skills</h2>
+  <dl class="skills-list">
+    {% for group in site.data.data.technical-skills %}
+    <div class="skill-group">
+      <dt>{{ group.category }}</dt>
+      <dd>{{ group.tools }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>

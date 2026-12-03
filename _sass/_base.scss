@@ -57,23 +57,32 @@ li {
   margin-bottom: 0.55em;
 }
 
+$page-width: 1100px;
+$page-gutter: 50px;
+$page-gutter-mobile: 18px;
+
 .wrapper {
   background: $smoky-white;
-  max-width: 1100px;
+  max-width: $page-width;
   margin: 0 auto;
   position: relative;
-  @include box-shadow(0px 2px 4px rgba(0, 0, 0, 0.08));
+  box-shadow: 0 -2px 4px -1px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .site-header {
   background: $smoky-white;
-  padding: 18px 24px;
+  max-width: $page-width;
+  margin: 0 auto 18px;
+  padding: 18px 0;
   border-bottom: 1px solid $divider;
-  margin-bottom: 18px;
+  @include box-shadow(0 -2px 5px rgba(0, 0, 0, 0.08));
   .header-inner {
-    max-width: 1100px;
+    box-sizing: border-box;
+    max-width: $page-width;
     margin: 0 auto;
+    padding: 0 $page-gutter;
     display: flex;
+    flex-wrap: wrap;
     gap: 18px;
   }
   a {
@@ -90,7 +99,7 @@ li {
 
 .main-wrapper {
   background: $content-bg;
-  padding: 60px 50px;
+  padding: 28px $page-gutter 60px;
   .time {
     color: $text-grey;
     font-weight: 500;
@@ -102,7 +111,7 @@ li {
     font-weight: 500;
     color: $header-navy;
     position: relative;
-    display: inline-block;
+    display: block;
     padding-bottom: 6px;
     border-bottom: 1px solid $accent-color;
     margin-top: 0;
@@ -116,6 +125,187 @@ li {
   }
   .section {
     margin-bottom: 48px;
+  }
+  .hero-section {
+    margin-bottom: 28px;
+  }
+  .educations-section:last-child {
+    margin-bottom: 0;
+  }
+  .projects-page {
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin-bottom: 16px;
+    }
+
+    .item {
+      margin-bottom: 16px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-title,
+    .publication-title {
+      margin: 0;
+      color: $header-navy;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .publication-authors,
+    .publication-conference {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .project-tagline,
+    .publication-tagline {
+      max-width: 80ch;
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+
+      ul,
+      ol {
+        margin-bottom: 0;
+        padding-inline-start: 1.15em;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .project-links a {
+      font-size: 13px;
+    }
+  }
+  .summary,
+  .intro,
+  .details,
+  .project-tagline,
+  .publication-tagline,
+  .skills-list dd {
+    text-align: justify;
+  }
+  .work-section {
+    margin-bottom: 28px;
+
+    .section-title {
+      margin-bottom: 14px;
+    }
+
+    .item + .item {
+      margin-top: 18px;
+    }
+
+    .upper-row,
+    .company {
+      margin-bottom: 3px;
+    }
+
+    .job-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .meta .job-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .company {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .time {
+      padding-bottom: 0;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+
+    .project-tagline {
+      max-width: 80ch;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+
+      p,
+      ul,
+      ol {
+        margin-bottom: 6px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .project-tagline + .meta {
+      margin-top: 10px;
+    }
+  }
+
+  .skills-section {
+    margin-bottom: 0;
+
+    .section-title {
+      margin-bottom: 6px;
+    }
+
+    .skills-list {
+      max-width: 80ch;
+      margin: 0;
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 4px 18px;
+      padding: 12px 0;
+    }
+
+    .skill-group + .skill-group {
+      border-top: 1px solid rgba($accent-color, 0.2);
+    }
+
+    dt {
+      color: $accent-color;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
   }
   p a,
   li a {
@@ -133,6 +323,13 @@ li {
   .educations-section {
     .item {
       margin-bottom: 28px;
+    }
+  }
+  .educations-section .item {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
     }
   }
   .educations-section .upper-row {
@@ -206,9 +403,47 @@ li {
       text-decoration: none;
     }
   }
-  .campus-section .item,
-  .volunteer-section .item {
-    margin-bottom: 32px;
+  .campus-section,
+  .volunteer-section {
+    margin-bottom: 28px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin-bottom: 14px;
+    }
+
+    .item + .item {
+      margin-top: 16px;
+    }
+
+    .job-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .company,
+    .time {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .company {
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .details {
+      max-width: 80ch;
+      font-size: 15px;
+    }
+
+    .details p:last-child {
+      margin-bottom: 0;
+    }
   }
   .upper-row {
     display: flex;
@@ -244,7 +479,7 @@ li {
     font-size: 16px;
     font-weight: 600;
     margin-top: 0;
-    margin-bottom: 5px;
+    margin-bottom: 0;
     color: $header-navy;
     a {
       color: $header-navy;
@@ -268,7 +503,7 @@ li {
   .project-row {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: 4px 10px;
     align-items: center;
     flex-wrap: wrap;
   }
@@ -280,13 +515,16 @@ li {
     gap: 6px;
     flex-wrap: wrap;
   }
+  .project-links:empty {
+    display: none;
+  }
   .project-links a {
     display: inline-block;
-    padding: 2px 8px;
-    margin-right: 6px;
+    padding: 2px 7px;
     border: 1px solid $accent-color;
     border-radius: 4px;
     font-size: 0.9em;
+    line-height: 1.35;
     text-decoration: none;
     color: $header-navy;
     &:hover {
@@ -294,6 +532,24 @@ li {
       color: darken($header-navy, 10%);
     }
   }
+  .research-projects-section {
+    .project-group-title {
+      width: fit-content;
+      margin: 28px 0 14px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba($accent-color, 0.25);
+      color: $accent-color;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+
+      &:first-of-type {
+        margin-top: 0;
+      }
+    }
+
+  }
+
   .publication-row,
   .paper-row {
     display: flex;
@@ -320,9 +576,6 @@ li {
     .intro {
       margin-bottom: 30px;
     }
-    .item {
-      margin-bottom: 22px;
-    }
     .publication-title a {
       color: $header-navy;
       text-decoration: none;
@@ -336,11 +589,10 @@ li {
 }
 
 .hero-section {
-  margin-bottom: 64px;
   .hero-grid {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 30px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
     align-items: start;
   }
   .hero-media {
@@ -350,7 +602,7 @@ li {
     gap: 14px;
   }
   .hero-avatar {
-    max-width: 280px;
+    max-width: 100%;
     border-radius: 10px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
   }
@@ -361,25 +613,25 @@ li {
     margin-bottom: 12px;
   }
   .hero-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 10px;
     padding: 0;
     list-style: none;
-    width: min(320px, 100%);
-  }
-  .hero-links-left {
-    justify-items: start;
+
+    li {
+      margin: 0;
+    }
   }
 }
 
-.hero-links a {
+.hero-section .hero-links a,
+.hero-section .hero-projects-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-height: 44px;
   border: 1px solid $header-navy;
   border-radius: 6px;
   color: $header-navy;
@@ -390,6 +642,14 @@ li {
     border-color: darken($header-navy, 12%);
     background: rgba($header-navy, 0.06);
   }
+}
+
+.hero-section .hero-links a {
+  width: 44px;
+}
+
+.hero-section .hero-projects-link {
+  padding: 0 12px;
 }
 
 .skillset {

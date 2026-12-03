@@ -3,11 +3,15 @@
 <section class="section work-section">
   <h2 class="section-title">{{ work.title }}</h2>
   {% for job in work.items %}
-    <div class="item">
-      <div class="project-row">
-        <span class="project-title">{{ job.title }}</span>
+    <div class="item" id="{{ job.title | slugify }}">
+      <div class="upper-row">
+        <h3 class="job-title">{{ job.role }}</h3>
+        <div class="time">{{ job.time }}</div>
+      </div>
+      <div class="project-row company">
+        <span>{{ job.title }}{% if job.location %} · {{ job.location }}{% endif %}</span>
         <span class="project-links">
-          {% if job.links %}
+          {%- if job.links %}
             {% for l in job.links %}
               {% if l.type == "github" %}<a href="{{ l.url }}" target="_blank"><i class="fab fa-github"></i> Code</a>{% endif %}
               {% if l.type == "pdf" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-file-pdf"></i> Report</a>{% endif %}
@@ -15,9 +19,18 @@
               {% if l.type == "notebook" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-book-open"></i> Notebook</a>{% endif %}
               {% if l.type == "pr" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-code-branch"></i> PR</a>{% endif %}
             {% endfor %}
-          {% endif %}
+          {% endif -%}
         </span>
       </div>
+      {% for project in job.projects %}
+      <div class="meta">
+        <div class="upper-row">
+          <h4 class="job-title">{{ project.title }}</h4>
+          <div class="time">{{ project.time }}</div>
+        </div>
+      </div>
+      <div class="project-tagline">{{ project.details | markdownify }}</div>
+      {% endfor %}
       {% if job.tagline %}
       <div class="project-tagline" align="justify">{{ job.tagline | markdownify }}</div>
       {% endif %}

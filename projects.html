@@ -3,4 +3,10 @@ layout: default
 title: Projects
 ---
 
-{% include coursework-projects.html %}
+<div class="projects-page">
+  {% include research-projects.html projects=site.data.data.research-projects %}
+  {% include research-projects.html projects=site.data.data.additional-research-projects %}
+  {% include publications.html %}
+  {% include paper-presentations.html %}
+  {% include coursework-projects.html %}
+</div>

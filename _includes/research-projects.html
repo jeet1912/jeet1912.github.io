@@ -1,38 +1,50 @@
-{% assign research_projects = site.data.data['research-projects'] %}
+{% assign research_projects = include.projects %}
 {% if research_projects %}
-<section class="section research-projects-section">
+<section class="section research-projects-section" id="{{ research_projects.title | slugify }}">
 
   <h2 class="section-title">
     {{ research_projects.title }}
   </h2>
 
-  {% for project in research_projects.items %}
-    <div class="item">
+  {% assign project_groups = research_projects.groups %}
+  {% unless project_groups %}
+    {% assign project_groups = '' | split: ',' | push: research_projects %}
+  {% endunless %}
+  {% for group in project_groups %}
+    {% if group.heading %}
+      <h3 class="project-group-title">{{ group.heading }}</h3>
+    {% endif %}
+    {% for project in group.items %}
+      <div class="item">
 
-      <div class="project-row">
-        <span class="project-title">
-          {% if project.link %}
-          <a href="{{ project.link }}" target="_blank">{{ project.title }}</a>
-          {% else %}
-          {{ project.title }}
-          {% endif %}
-        </span>
-        <span class="project-links">
-          {% if project.links %}
-            {% for l in project.links %}
-              {% if l.type == "github" %}<a href="{{ l.url }}" target="_blank"><i class="fab fa-github"></i> Code</a>{% endif %}
-              {% if l.type == "pdf" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-file-pdf"></i> Report</a>{% endif %}
-              {% if l.type == "ppt" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-file-powerpoint"></i> Slides</a>{% endif %}
-            {% endfor %}
-          {% elsif project.link %}<a href="{{ project.link }}" target="_blank"><i class="fas fa-file-pdf"></i> Report</a>{% endif %}
-        </span>
-      </div>
+        <div class="project-row">
+          {% assign title_tag = "h3" %}
+          {% if group.heading %}{% assign title_tag = "h4" %}{% endif %}
+          <{{ title_tag }} class="project-title">
+            {% if project.link %}
+            <a href="{{ project.link }}" target="_blank">{{ project.title }}</a>
+            {% else %}
+            {{ project.title }}
+            {% endif %}
+          </{{ title_tag }}>
+          <span class="project-links">
+            {%- if project.links %}
+              {% for l in project.links %}
+                {% if l.type == "github" %}<a href="{{ l.url }}" target="_blank"><i class="fab fa-github"></i> Code</a>{% endif %}
+                {% if l.type == "pdf" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-file-pdf"></i> Report</a>{% endif %}
+                {% if l.type == "pr" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-code-branch"></i> PR</a>{% endif %}
+                {% if l.type == "ppt" %}<a href="{{ l.url }}" target="_blank"><i class="fas fa-file-powerpoint"></i> Slides</a>{% endif %}
+              {% endfor %}
+            {% elsif project.link %}<a href="{{ project.link }}" target="_blank"><i class="fas fa-file-pdf"></i> Report</a>{% endif -%}
+          </span>
+        </div>
 
-      {% if project.tagline %}
-      <div class="project-tagline" align="justify">{{ project.tagline | markdownify }}</div>
-      {% endif %}
+        {% if project.tagline %}
+        <div class="project-tagline">{{ project.tagline | markdownify }}</div>
+        {% endif %}
 
-    </div><!--//item-->
+      </div><!--//item-->
+    {% endfor %}
   {% endfor %}
 
 </section><!--//section-->

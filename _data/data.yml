@@ -11,7 +11,8 @@ sidebar:
     avatar: profile_3024x3024.png  #place a 100x100 picture inside /assets/images/ folder and provide the name of the file below
 
     # Sidebar links
-    email: as4673@njit.edu
+    email: sahdevjeet@gmail.com
+    location: Hyderabad, India
 #    phone: 012 345 6789
 #    citizenship:
 #    website: blog.webjeda.com #do not add http://
@@ -25,7 +26,8 @@ sidebar:
 #    stack-overflow: # Number/Username, e.g. 123456/alandoe
 #    codewars:
     goodreads: 189441664-abhijeet-sahdev
-    pdf: https://jeet1912.github.io/assets/docs/CV.pdf
+    pdf: /assets/docs/CV.pdf
+    resume: /assets/docs/resume.pdf
 
     interests:
       - item: Meditation
@@ -41,87 +43,56 @@ sidebar:
 
 career-profile:
     title: Career Profile
-    summary: |
-      Hello! I’m Abhijeet Sahdev, a graduate student in Artificial Intelligence at New Jersey Institute of Technology.
-      I study how latent geometry and transport constraints determine whether generative models preserve clinical hierarchy in real-world EHR data.
-      I work on geometric and generative machine learning for structured clinical data, with a focus on hyperbolic diffusion and flow-based models for EHR- and ontology-grounded risk prediction. My research examines how latent geometry and transport dynamics affect hierarchy preservation, interpretability, and robustness in clinical models. I design methods end-to-end and validate them at MIMIC scale, aiming to build research-grade systems that are mathematically principled, clinically meaningful, and reliable at scale.
-      
-education:
-    - degree: M.S in Artificial Intelligence 
-      university: New Jersey Institute of Technology, CGPA 3.86/4
-      time: Jan 2024 - Dec 2025 
-      details: 
-    - degree: B.Tech in Computer Science and Engineering
-      university: Manipal Academy of Higher Education, CGPA 3.34/4
-      time: July 2017 - Aug 2021
-      details: 
-    - degree: Senior Secondary, TSBE
-      university: FIITJEE Junior College, Score 94.8%
-      time: Apr 2015 - May 2017
-      details: 
-    - degree: High School, CBSE
-      university: Delhi Public School, CGPA 10/10
-      time: Jun 2005 - Feb 2015
-      details:  Student Council 2014-15
-    
-research-experience:
-    title: Research Experience
-    positions:
-      - role: Research Assistant
-        time: Sept 2025 - Active
-        company: Xu Lab, NJIT
-        details: |
-          Currently working on HyperMedDiff-Risk under [Prof. Mengjia Xu](https://gracexu182.github.io).
-            - Designed a geometry-aware generative framework to study how latent curvature and transport govern hierarchy preservation in clinical risk prediction.
-            - Developed a synthetic ICD trajectory benchmark using rooted-tree ontologies to isolate geometry–accuracy trade-offs between Euclidean and hyperbolic diffusion and rectified-flow models.
-            - Introduced HyperMedDiff-Risk, integrating hyperbolic ICD embeddings, graph diffusion encoders, and rectified-flow transport to prevent hierarchical collapse during generation.
-            - Achieved state-of-the-art performance on MIMIC-III heart-failure prediction (AUPRC 0.79–0.83 vs. 0.706 MedDiffusion; Cohen’s κ ≈ 0.50), with ablations quantifying curvature, diffusion depth, and decoder expressivity.
-            - Trained hyperbolic ICD embeddings with HDD-supervised alignment (Corr = 0.84–0.91), substantially improving hierarchical fidelity over Euclidean baselines; manuscript in preparation.
+    summary: >-
+      I’m Abhijeet Sahdev, a software and AI engineer based in Hyderabad, India.
+      I build web and mobile products end to end, from React and Expo interfaces to backend APIs, PostgreSQL databases, and Azure/AWS/GCP deployments.
+      I design AI features that give people the final say, whether they’re reviewing an access request from an email or using natural language to edit a 3D scene in the browser.
+      My research spans clinical machine learning and GPU computing, from predicting heart failure risk to accelerating language models.
 
-      - role: Research Assistant
-        time: May 2025 - Active
-        company: Immersive Creation Lab, NJIT
-        details: |
-          Working on a web-based implementation of 3D Copilot under [Prof. Lei Zhang](https://raynez.art/bio/).
-            - Building a browser-native 3D copilot for controllable scene generation with React and react-three-fiber, backed by an LLM-driven staging and commit workflow.
-            - Developed GLB optimization and streaming (gltf-transform, Draco, texture compression), cutting 3D asset load times by 13% for interactive editing.
-            - Prototyping GNN-based scene representations and structured tool-calling specs (1.6K+ lines) to encode spatial constraints, collision checks, and safe animation rules.
+education:
+    - degree: M.S. in Artificial Intelligence
+      university: New Jersey Institute of Technology, GPA 3.7/4.0
+      time: Jan 2024 – Dec 2025
+    - degree: B.Tech. in Computer Science and Engineering
+      university: Manipal Institute of Technology, GPA 3.34/4.0
+      time: Jun 2017 – Aug 2021
+      minor: Computational Mathematics
 
 campus-experience:
-    title: Campus & Service Roles
+    title: Campus
     roles:
       - role: Teaching Assistant
-        time: Aug 2024 - Dec 2024
+        time: Aug 2024 – Dec 2024
         company: YWCC, NJIT
         details: |
-          - TA for CS 482 Data Mining and DS 675 Machine Learning: graded assignments, created answer keys, and invigilated exams.
+          Graded assignments, created answer keys, and proctored exams for CS 482 Data Mining and DS 675 Machine Learning.
 
       - role: Desk Attendant
-        time: Aug 2024 - Oct 2024
+        time: Aug 2024 – Oct 2024
         company: ResLife, NJIT
         details: |
-          - Managed resident check-ins, guest logs, and policy compliance across multiple campus dorms.
+          Managed resident check-ins, guest logs, and policy compliance across multiple campus dorms.
 
 volunteer:
     - role: Technical Volunteer
-      time: May 2021 - Nov 2021 
+      time: May 2021 – Nov 2021
       company: Lend-A-Hand-India
       details: |
-        - Worked on Project Lighthouse, a learning management system across 150+ schools. 
+        Worked on Project Lighthouse, a learning management system used in 150+ schools.
     
     - role: Social Media Head 
-      time: July 2020 - May 2021
+      time: Jul 2020 – May 2021
       company: Project Mudra, MAHE
       details: |
-        - Responsible for overseeing content and networking with other student clubs.
+        Oversaw content and coordinated with other student clubs.
 
 publications:
-    title: Publications & Manuscripts
+    title: Preprints & Reports
     tagline: 
     papers:
       - title: "HyperMedDiff-Risk: Hyperbolic Graph Diffusion for Clinical Risk Prediction"
-        link: "https://github.com/jeet1912/hyperbolic-ehr-diffusion/blob/main/reports/DS_683.pdf"
         authors: A Sahdev
+        conference: Project report
         links:
           - type: github
             url: "https://github.com/jeet1912/hyperbolic-ehr-diffusion"
@@ -133,6 +104,7 @@ publications:
       - title: Statistical Analysis of Sentence Structures through ASCII, Lexical Alignment and PCA
         link: "https://doi.org/10.48550/arXiv.2503.10470"
         authors: A Sahdev
+        conference: arXiv preprint
         links:
           - type: notebook
             url: "https://github.com/jeet1912/ms/blob/main/ds680/finalTermProject/finalNotebook.ipynb"
@@ -140,40 +112,60 @@ publications:
             url: "https://arxiv.org/abs/2503.10470"
 
       - title: Compound Artificial Intelligence Systems
-        link: "https://github.com/jeet1912/ms/blob/main/ds677/research/abhijeet_sahdev_finalTermResearch.pdf"
         authors: A Sahdev
+        conference: Project report
         links:
           - type: pdf
             url: "https://github.com/jeet1912/ms/blob/main/ds677/research/abhijeet_sahdev_finalTermResearch.pdf"
 
 research-projects:
-    title: Selected Systems & Research Projects
+    title: Selected Projects
+    groups:
+      - heading: Engineering
+        items:
+          - title: Distributed GPT-2
+            tagline: |
+              - Implemented a minimal GPT-2 in C++ with custom autograd, CUDA kernels, tokenizer/dataloader, and Adam optimizer to study transformer internals.
+              - Extended to distributed training with MPI data parallelism, gradient allreduce, and rank-aware batching across multi-GPU nodes (67× train, 14× inference speedups vs CPU baseline).
+            links:
+              - type: github
+                url: "https://github.com/felixg318/HPC-GPT2"
+              - type: pdf
+                url: "https://github.com/jeet1912/ms/blob/main/cs698/project/docs/project.pdf"
+
+          - title: Open-Source Contribution
+            tagline: |
+              - Added an opt-in selected-item count to `react-native-multiple-select`, preserving compatibility for existing apps.
+            links:
+              - type: pr
+                url: "https://github.com/toystars/react-native-multiple-select/pull/171"
+      - heading: Research
+        items:
+          - title: SceneCopilot
+            tagline: |
+              - Built the constraint-layout engine and interactive scene-graph editor for a browser-based 3D authoring tool using React, Three.js, React Three Fiber, and D3.
+              - Translated natural-language requests into editable placement rules. Users can inspect proposed edits before applying them and keep existing constraints when regenerating part of a scene.
+              - Reduced 3D asset load times by 13% through GLB optimization, Draco compression, and texture compression.
+              - In a within-subjects study, all 12 participants preferred SceneCopilot over a prompt-and-regenerate baseline.
+
+              *SceneCopilot: Human-AI Co-Creation of 3D Scenes by Integrating Editable Zones and Constraints*\
+              Yushan Wei, Abhijeet Sahdev, and Lei Zhang · Submitted to CHI 2027.
+
+          - title: Vision-Language Model Adaptation
+            tagline: |
+              - Engineered and preprocessed MIMIC-CXR-JPG v2.1.0 (377K+ chest X-rays, 227K reports) via GCP BigQuery and CheXpert, generating structured mini-reports and building a balanced 66K+ study dataset with robust stratified splits.
+              - Implemented and benchmarked GIT-base vision–language architecture under Full Fine-Tuning vs. LoRA (vision-only, text-only), designing a resource-optimized training strategy that reduced GPU memory usage by 50% and training time by 67%.
+              - Demonstrated 5.8× improvement in BLEU with LoRA Text-Only over full fine-tuning, validating LoRA as a parameter-eﬃcient and domain-adaptive strategy for medical vision–language tasks.
+            links:
+              - type: github
+                url: "https://github.com/jeet1912/gitbase_ablationStudy"
+              - type: pdf
+                url: "https://github.com/jeet1912/ms/blob/main/ds677_2/project/GITAblationStudy.pdf"
+
+additional-research-projects:
+    title: Additional Research Projects
     items:
-      - title: Distributed GPT-2 
-        link: "https://github.com/jeet1912/ms/blob/main/cs698/project/docs/project.pdf"
-        tagline: |
-          - Implemented a minimal GPT-2 in C++ with custom autograd, CUDA kernels, tokenizer/dataloader, and Adam optimizer to study transformer internals.
-          - Extended to distributed training with MPI data parallelism, gradient allreduce, and rank-aware batching across multi-GPU nodes (67× train, 14× inference speedups vs CPU baseline).
-        links:
-          - type: github
-            url: "https://github.com/felixg318/HPC-GPT2"
-          - type: pdf
-            url: "https://github.com/jeet1912/ms/blob/main/cs698/project/docs/project.pdf"
-
-      - title: GIT-base Ablation Study
-        link: "https://github.com/jeet1912/ms/blob/main/ds677_2/project/GITAblationStudy.pdf"
-        tagline: |
-          - Engineered and preprocessed MIMIC-CXR-JPG v2.1.0 (377K+ chest X-rays, 227K reports) via GCP BigQuery and CheXpert, generating structured mini-reports and building a balanced 66K+ study dataset with robust stratified splits.
-          - Implemented and benchmarked GIT-base vision–language architecture under Full Fine-Tuning vs. LoRA (vision-only, text-only), designing a resource-optimized training strategy that reduced GPU memory usage by 50% and training time by 67%.
-          - Demonstrated 5.8× improvement in BLEU with LoRA Text-Only over full fine-tuning, validating LoRA as a parameter-eﬃcient and domain-adaptive strategy for medical vision–language tasks.
-        links:
-          - type: github
-            url: "https://github.com/jeet1912/gitbase_ablationStudy"
-          - type: pdf
-            url: "https://github.com/jeet1912/ms/blob/main/ds677_2/project/GITAblationStudy.pdf"
-
       - title: Sepsis Treatment with Deep Reinforcement Learning
-        link: "https://github.com/jeet1912/ms/blob/main/ds669/project/FinalReportGroup1.pdf"
         tagline: |
           - Implemented WD3QNE for ICU sepsis treatment, replicating published results across 8 experiments with 43 vs. 45 feature sets on MIMIC-III.
           - Trained agents over 100 epochs, producing structured 5×5 fluid/vasopressor policies aligned with clinician behavior.
@@ -184,7 +176,6 @@ research-projects:
             url: "https://github.com/jeet1912/ms/blob/main/ds669/project/FinalReportGroup1.pdf"
 
       - title: Distributed Ridge Regression on Healthcare Data using Hadoop MapReduce
-        link: "https://github.com/jeet1912/ms/blob/main/ds644/midTermProj/sahdev_abhijeet_midtermproj.pdf"
         tagline: |
           - Designed and implemented a distributed ML pipeline for healthcare cost prediction on a multi-node AWS cluster using Hadoop MapReduce, training Ridge Regression with K-fold CV via distributed sufficient-statistics aggregation.
           - Reduced network overhead with combiners, solved regularized normal equations in reducers, and computed per-fold R² in a dedicated evaluation job (mean R² ≈ 0.786 across 5 folds).
@@ -195,10 +186,9 @@ research-projects:
             url: "https://github.com/jeet1912/ms/blob/main/ds644/midTermProj/sahdev_abhijeet_midtermproj.pdf"
 
 paper-presentations:
-    title: Paper Presentations & Reviews
+    title: Paper Talks
     items:
       - title: DEPLOYR 
-        link: "https://docs.google.com/presentation/d/1PKY3zVSnE5a5KNB8qGLByKOMsZ0SnIH9/edit?usp=sharing&ouid=112379317695011195689&rtpof=true&sd=true"
         tagline: |
           - Presentation on DEPLOYR, a framework for deploying custom real-time ML models into EMR, with focus on big-data grounding and deployment.
         links:
@@ -206,7 +196,6 @@ paper-presentations:
             url: "https://docs.google.com/presentation/d/1PKY3zVSnE5a5KNB8qGLByKOMsZ0SnIH9/edit?usp=sharing&ouid=112379317695011195689&rtpof=true&sd=true"
       
       - title: LIME
-        link: "https://docs.google.com/presentation/d/1eQfSmDas-72Xghj5IUkjnDy16ubLlI3jkmByYEaNCp0/edit#slide=id.p"
         tagline: |
           - Paper review of "Why Should I Trust You?": designed an experiment and presentation on LIME explanations using a story-driven example.
         links:
@@ -214,10 +203,9 @@ paper-presentations:
             url: "https://docs.google.com/presentation/d/1eQfSmDas-72Xghj5IUkjnDy16ubLlI3jkmByYEaNCp0/edit#slide=id.p"
 
 coursework-projects:
-    title: Coursework & Exploratory Projects
+    title: Other Projects
     items:
       - title: Comparative Study of Selected Clustering Algorithms with Generated Datasets
-        link: "https://github.com/jeet1912/ms/blob/main/cs634/finalTermProject/abhijeet_sahdev_finalTermProject.pdf"
         tagline: |
           - Performed data mining in benchmarking unsupervised ML algorithms such as K-Means and Hierarchical Agglomerative Clustering on GenAI-generated datasets with outliers removed using IQR to enhance pattern discovery.
           - Achieved top silhouette scores with K-Means on Dataset 1 (0.359, 3 clusters) and Dataset 2 (0.625, 2 clusters), and with Agglomerative on Dataset 3 (0.984, 2 clusters).
@@ -239,7 +227,6 @@ coursework-projects:
             url: "https://github.com/jeet1912/ms/blob/main/cs670/Project/AI_FINAL_PROJECT.pdf"
 
       - title: Sentiment Analysis on Movie Review Dataset
-        link: "https://github.com/jeet1912/ms/blob/main/ds680/assignments/DS680_HW3.ipynb"
         tagline: |
           - Conducted binary sentiment classification on The Large Movie Review Dataset developed by Stanford NLP research group. This dataset provides 25,000 movie reviews each for training and testing, along with additional unlabeled data. 
           - For preprocessing, first, each tuple under text was converted to lowercase to extract word tokens. These tokens were filtered to remove stopwords and maintain alphabets as per the language of the text selected, i.e. English. These tokens were shortened to their root words using lemmatization. These set of tokens are used to create a Bag Of Words of a trigram model using the train set, which was used to transform the test set. 
@@ -249,7 +236,6 @@ coursework-projects:
             url: "https://github.com/jeet1912/ms/blob/main/ds680/assignments/DS680_HW3.ipynb"
 
       - title: Morrish Health Services
-        link: "https://github.com/jeet1912/mhsAppForCS631"
         tagline: |
           - Implemented a healthcare management system with CRUD operations for each entity along with specific management and reporting views in Django and MySQL with a user guide for clinical workflows.
         links:
@@ -257,13 +243,6 @@ coursework-projects:
             url: "https://github.com/jeet1912/mhsAppForCS631"
           - type: pdf
             url: "https://github.com/jeet1912/mhsAppForCS631/blob/main/user_guide.pdf"
-
-      - title: Open Source Contribution
-        tagline: |
-          - Added opt-in selected-count display to `react-native-multiple-select` (500k+ downloads), keeping backward compatibility for existing apps.
-        links:
-          - type: pr
-            url: "https://github.com/toystars/react-native-multiple-select/pull/171"
 
       - title: DataCamp Data Scientist
         tagline: |
@@ -280,7 +259,6 @@ coursework-projects:
             url: "https://github.com/jeet1912/leetcode"
         
       - title: Machine Learning at Verzeo
-        link: "https://github.com/jeet1912/Verzeo-Machine-Learning-Internship"
         tagline: |
           - Conducted data wrangling and exploratory analysis across four ML mini-projects; documented results and code.
         links:
@@ -312,7 +290,29 @@ coursework-projects:
 work:
     title: Work Experience
     items:
+      - title: Shunya Infinity Digital Solutions
+        role: AI Software Engineer
+        time: Mar 2026 – Present
+        location: Remote
+        projects:
+          - title: Antara · Domestic Services Platform
+            time: Jul 2026 – Present
+            details: |
+              - Independently designed and built two React Native/Expo apps and a React admin dashboard, owning UX, Node.js/Express APIs, PostgreSQL, and Azure deployment. The platform is in internal testing with 4–5 employees ahead of production and Google Play release.
+              - Implemented first-valid-accept-wins assignment with PostgreSQL transactions and row-level locks, and made repair handoffs idempotent. Preserved booking history through address and pricing snapshots and checksummed migrations.
+              - Built Azure CI/CD with GitHub Actions OIDC, managed identities, versioned release packages, test gates, and health checks. Resolved deployment identity mismatches, packaging failures, and mobile cold-start timeouts.
+              - Built role-aware booking, dispatch, inspection, and approval workflows with SignalR updates and REST reconciliation. Used static dashboard hosting and direct uploads to three private Blob containers with short-lived access tokens.
+              - Configured Application Insights telemetry, request-ID logging, and operational alerts for availability, HTTP 5xx errors, PostgreSQL CPU, and storage usage.
+          - title: L1 Agent · SAP Access Provisioning
+            time: Apr 2026 – Jul 2026
+            details: |
+              - Independently built and deployed an internal SAP access-provisioning platform used by two reviewers to process approximately 60 requests weekly. Integrated React/TypeScript, FastAPI, MySQL, Microsoft Graph, and Entra ID for email ingestion, AI-assisted extraction, and human approval.
+              - Reconstructed full email threads and separated provisioning intent from follow-ups. On re-evaluation of the same manually reviewed production cases, classification accuracy rose from approximately 88.5% to 100%, with 100% field-extraction accuracy.
+              - Designed 31 typed API endpoints and a relational schema for requests, email evidence, reviewer decisions, and immutable audit events. Built review queues, conflict checks, and duplicate-prevention locking for Graph sync, supported by 121 automated tests.
+
       - title: MyHealthToday Patient Engagement MVP
+        role: Full Stack Engineer
+        time: Dec 2020 – Jun 2021
         tagline: |
           Built a minimum viable product of a patient engagement service that empowers senior citizens to self report their health information while collaborating with [Mr. Parth Srivastav](https://www.linkedin.com/in/parth-srivastav/), CTO.
           - Developed a cross-platform front-end using React for web browsers and React Native for mobile app to ensure responsiveness across devices.
@@ -326,6 +326,8 @@ work:
             url: "https://jeet1912.github.io/assets/docs/170905316_FinalReport.pdf"
 
       - title: Dystopia Pet Adoption App
+        role: Mobile App Developer
+        time: Sep 2020 – Nov 2020
         tagline: |
           Dystopia is a student-run animal welfare organisation. Through this app, they aimed to eliminate the need of a breeder/middleman.
           - Collaborated with developers and designers to design and implement the application from scratch following a layered architecture.
@@ -337,24 +339,14 @@ work:
             url: "https://github.com/KevMamba/Dystopia-Animal-Adoption-App"
 
 
-#skills:
-#    title: Skills &amp; Proficiency
-
-#    toolset:
-#      - name: Python & Django
-#        level: 98%
-
-#      - name: Javascript & jQuery
-#        level: 98%
-
-#      - name: Angular
-#        level: 98%
-
-#      - name: HTML5 & CSS
-#        level: 95%
-
-#      - name: Ruby on Rails
-#       level: 85%
-
-#     - name: Sketch & Photoshop
-#        level: 60%
+technical-skills:
+    - category: Languages
+      tools: TypeScript, JavaScript, Python, SQL, C/C++, Java
+    - category: Web and Backend
+      tools: React, React Native, Expo, Redux, Three.js, D3, Node.js, Express, FastAPI, REST APIs
+    - category: Databases
+      tools: PostgreSQL, MySQL, DynamoDB, relational schema design, transactions, migrations
+    - category: Cloud and Delivery
+      tools: Azure App Service, Blob Storage, SignalR, Application Insights, AWS, GCP/BigQuery, GitHub Actions, CI/CD, Docker, Git, OIDC, managed identities, automated testing
+    - category: AI and Computing
+      tools: Generative AI, LLM integration, structured tool calling, human-in-the-loop systems, PyTorch, LoRA, model evaluation, CUDA, MPI
