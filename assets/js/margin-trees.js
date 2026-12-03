@@ -46,62 +46,12 @@
     context.stroke();
   };
 
-  // Trace a continuous stem from one end of the braid, with roots at its bends.
-  const sideRoot = (x, y, edgeY, room, direction, color) => {
-    const trunk = new Path2D();
-    const weave = new Path2D();
-    const shoots = [];
-    trunk.moveTo(x, y);
-
-    const height = Math.abs(edgeY - y);
-    const count = Math.max(1, Math.ceil(height / 52));
-    const reach = Math.max(0, room - 1);
-    let lastX = x;
-    let lastY = y;
-
-    for (let index = 1; index <= count; index++) {
-      const depth = (index / count) * height;
-      const nextY = y + Math.sign(edgeY - y) * depth;
-      const nextX = x + direction * reach * (index % 2 ? 0.57 : 0.31);
-      const bendY = lastY + (nextY - lastY) * 0.5;
-      const bendX = lastX + direction * reach * 0.35;
-      trunk.bezierCurveTo(bendX, lastY, nextX, bendY, nextX, nextY);
-      weave.moveTo(lastX, lastY);
-      weave.bezierCurveTo(x + direction * reach * 0.08, bendY, x + direction * reach * 0.92, bendY, nextX, nextY);
-
-      if (height > 24) {
-        const branchY = lastY + (nextY - lastY) * 0.65;
-        const step = nextY - lastY;
-        for (const [tip, depth] of [[0.96, 0.2], [0.06, 0.46], [0.77, 0.77]]) {
-          const tipX = x + direction * reach * tip;
-          shoots.push({ start: [nextX, nextY], bend: [tipX, branchY], tip: [tipX, lastY + step * depth] });
-        }
-
-        // Attach the opposing fork at the exact midpoint of the trunk's curve.
-        const middleX = (lastX + 3 * bendX + 4 * nextX) / 8;
-        const middleY = (4 * lastY + 3 * bendY + nextY) / 8;
-        const outer = index % 2 === 0;
-        shoots.push({
-          start: [middleX, middleY],
-          bend: [x + direction * reach * (outer ? 0.88 : 0.16), lastY + step * 0.55],
-          tip: [x + direction * reach * (outer ? 0.97 : 0.05), lastY + step * 0.87],
-          offshoot: [x + direction * reach * (outer ? 0.74 : 0.27), lastY + step * 0.96],
-        });
-      }
-
-      lastX = nextX;
-      lastY = nextY;
-    }
-
-    return { trunk, weave, shoots, color, height, down: edgeY > y, endX: lastX, weight: Math.min(2, room / 5) };
-  };
-
   // Continue a side stem into a horizontal band, toward the center or the outer edge.
-  const bandRoot = (x, y, endX, depth, direction, color) => {
+  const bandRoot = (x, y, endX, depth, direction, pitch = 24) => {
     const trunk = new Path2D();
     const shoots = [];
     const length = Math.abs(endX - x);
-    const count = Math.max(2, Math.ceil(length / 24));
+    const count = Math.max(2, Math.ceil(length / pitch));
     const step = (endX - x) / count;
     const middleY = y + direction * depth / 2;
     let lastX = x;
@@ -130,14 +80,26 @@
     return { trunk, shoots, x, length, rightward: step > 0 };
   };
 
+  // Rotate the same branching pattern used in the horizontal bands around the frame.
+  const sideRoot = (x, joint, edgeY, room, direction, color) => {
+    const length = Math.abs(edgeY - joint);
+    const depth = room - 1;
+    const pitch = Math.max(24, Math.min(46, depth * 0.35));
+    const { trunk, shoots } = bandRoot(0, 0, length, depth, direction, pitch);
+    return {
+      x, trunk, shoots, color, length, down: edgeY > joint,
+      endX: x + direction * depth / 2, weight: Math.min(1.45, room / 5),
+    };
+  };
+
   const branchRows = (x, y, center, outer, depth, direction, color) => {
     const count = Math.max(1, Math.ceil(depth / 22));
     const spacing = depth / count;
     const bands = [];
     for (let index = 0; index < count; index++) {
       const startY = y + direction * spacing * index;
-      bands.push(bandRoot(x, startY, center, spacing, direction, color));
-      bands.push(bandRoot(x, startY, outer, spacing, direction, color));
+      bands.push(bandRoot(x, startY, center, spacing, direction));
+      bands.push(bandRoot(x, startY, outer, spacing, direction));
     }
     return { x, y, distance: direction * spacing * (count - 1), color, bands };
   };
@@ -174,21 +136,22 @@
       context.restore();
     }
 
-    for (const { trunk, weave, shoots, color, height: length, down, weight } of roots) {
-      const growth = Math.min(1, progress / 0.72);
-      const visible = length * growth;
+    const sideProgress = Math.min(1, progress / 0.72);
+    for (const { x, trunk, shoots, color, length, down, weight } of roots) {
+      if (length <= 0) continue;
+      context.save();
+      context.transform(0, down ? 1 : -1, 1, 0, x, joint);
       context.strokeStyle = color;
       context.save();
       context.beginPath();
-      context.rect(0, down ? joint : joint - visible, width, visible);
+      context.rect(0, -width, length * sideProgress, width * 2);
       context.clip();
       context.lineWidth = weight;
       context.stroke(trunk);
-      context.lineWidth = weight * 0.55;
-      context.stroke(weave);
       context.restore();
-      context.lineWidth = weight * 0.55;
-      drawShoots(shoots, growth, ([, y]) => Math.abs(y - joint) / length);
+      context.lineWidth = weight * 0.58;
+      drawShoots(shoots, sideProgress, ([distance]) => distance / length);
+      context.restore();
     }
 
     const bandProgress = Math.max(0, (progress - 0.72) / 0.28);
