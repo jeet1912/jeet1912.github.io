@@ -298,11 +298,13 @@ work:
           - title: Antara · Domestic Services Platform
             time: Jul 2026 – Present
             details: |
-              - Independently designed and built two React Native/Expo apps and a React admin dashboard, owning UX, Node.js/Express APIs, PostgreSQL, and Azure deployment. The platform is in internal testing with 4–5 employees ahead of production and Google Play release.
-              - Implemented first-valid-accept-wins assignment with PostgreSQL transactions and row-level locks, and made repair handoffs idempotent. Preserved booking history through address and pricing snapshots and checksummed migrations.
-              - Built Azure CI/CD with GitHub Actions OIDC, managed identities, versioned release packages, test gates, and health checks. Resolved deployment identity mismatches, packaging failures, and mobile cold-start timeouts.
-              - Built role-aware booking, dispatch, inspection, and approval workflows with SignalR updates and REST reconciliation. Used static dashboard hosting and direct uploads to three private Blob containers with short-lived access tokens.
-              - Configured Application Insights telemetry, request-ID logging, and operational alerts for availability, HTTP 5xx errors, PostgreSQL CPU, and storage usage.
+              - Independently designed and built 2 React Native/Expo apps and a React admin dashboard, owning UX, Express APIs, PostgreSQL schema design, and Azure deployment for booking, dispatch, inspection, and repair approval workflows.
+              - Implemented first-valid-accept-wins dispatch with PostgreSQL transactions and row-level locks; fixed a lock-order deadlock and verified one winner across 1000 simulated three-technician races with 0 server errors.
+              - Prevented double-booking across competing manual assignments and offer acceptances, and added assignment revision checks so admins review intervening changes before confirming reassignment or release.
+              - Made repair handoffs idempotent and verified that 10 concurrent approvals created a single repair booking through customer-confirmed completion; preserved booking history with address and pricing snapshots and checksummed migrations.
+              - Built Azure CI/CD with GitHub Actions OIDC, managed identities, versioned release packages, test gates, and health checks; resolved deployment identity, packaged dependency, and mobile cold-start issues.
+              - Added role-aware live updates through SignalR with REST reconciliation, private Blob uploads using short-lived access tokens, and Application Insights alerts for API availability, HTTP 5xx errors, PostgreSQL CPU, and storage utilization.
+              - Supported internal testing with 4–5 employees across the customer, employee, and admin workflows.
           - title: L1 Agent · SAP Access Provisioning
             time: Apr 2026 – Jul 2026
             details: |
