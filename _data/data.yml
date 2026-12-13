@@ -157,8 +157,6 @@ research-projects:
               - Implemented and benchmarked GIT-base vision–language architecture under Full Fine-Tuning vs. LoRA (vision-only, text-only), designing a resource-optimized training strategy that reduced GPU memory usage by 50% and training time by 67%.
               - Demonstrated 5.8× improvement in BLEU with LoRA Text-Only over full fine-tuning, validating LoRA as a parameter-eﬃcient and domain-adaptive strategy for medical vision–language tasks.
             links:
-              - type: github
-                url: "https://github.com/jeet1912/gitbase_ablationStudy"
               - type: pdf
                 url: "https://github.com/jeet1912/ms/blob/main/ds677_2/project/GITAblationStudy.pdf"
 
